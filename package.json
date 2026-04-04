@@ -6,7 +6,7 @@
     "name": "@syren-dev-tech/confects-router",
     "packageManager": "yarn@4.13.0",
     "type": "module",
-    "version": "0.1.0-1",
+    "version": "0.1.0-2",
     "files": [
         "dist"
     ],
@@ -20,12 +20,12 @@
     },
     "dependencies": {
         "@auth0/auth0-react": "^2.16.1",
-        "@syren-dev-tech/concauses": "^0.1.3",
         "sass": "^1.98.0"
     },
     "devDependencies": {
+        "@syren-dev-tech/concauses": "^0.1.3",
         "@syren-dev-tech/confects": "^0.2.1-2",
-        "@syren-dev-tech/confects-md": "^0.2.0-0",
+        "@syren-dev-tech/confects-md": "^0.2.0-1",
         "@syren-dev-tech/confetti": "^0.2.1-0",
         "@types/node": "^25.5.0",
         "@types/react": "^19.2.14",
@@ -42,8 +42,8 @@
     },
     "peerDependencies": {
         "@syren-dev-tech/confects": ">=0.2",
-        "@syren-dev-tech/confects-md": ">=0.2",
-        "@syren-dev-tech/confetti": ">=0.2",
+        "@syren-dev-tech/confects-md": "*",
+        "@syren-dev-tech/confetti": "*",
         "react": ">=19",
         "react-dom": ">=19",
         "react-router-dom": ">=7"

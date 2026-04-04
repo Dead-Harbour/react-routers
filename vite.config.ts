@@ -23,21 +23,12 @@ const vite = ({ mode }: UserConfig) => {
             },
             minify: !USE_DEV,
             rolldownOptions: {
-                external: [
+                external: (id) => id.startsWith('@syren-dev-tech/') || [
                     'react',
                     'react-dom',
-                    'react-router-dom',
-                    '@syren-dev-tech/confects',
-                    '@syren-dev-tech/confetti',
-                    '@syren-dev-tech/confects-md'
-                ],
+                    'react-router-dom'
+                ].includes(id),
                 output: {
-                    globals: {
-                        '@syren-dev-tech/confects-md': 'ConfectsMD',
-                        react: 'React',
-                        'react-dom': 'ReactDOM',
-                        'react-router-dom': 'ReactRouterDOM'
-                    },
                     minify: {
                         compress: {
                             dropConsole: !USE_DEV,
@@ -52,9 +43,6 @@ const vite = ({ mode }: UserConfig) => {
             alias: {
                 ...viteConfigAliases()
             }
-        },
-        server: {
-            port: 3000
         }
     });
 };
