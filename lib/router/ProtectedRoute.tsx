@@ -6,9 +6,11 @@ export interface ProtectedRouteProps<T> {
     [key: string]: unknown;
 }
 
-export function ProtectedRoute<T extends object>({ element, ...rest }: ProtectedRouteProps<T>) {
+const RedirectingElement = () => <Loading />;
+
+export function ProtectedRoute<T extends object>({ element, ...rest }: Readonly<ProtectedRouteProps<T>>) {
     const Element = withAuthenticationRequired(element, {
-        onRedirecting: () => <Loading />
+        onRedirecting: RedirectingElement
     });
 
     return <Element {...rest as T} />;

@@ -1,16 +1,18 @@
-import { Navigate, Route, RouteProps } from 'react-router-dom';
-import { HTML_DivProps } from '@syren-dev-tech/confects/types';
-import { CRouterElement } from './CRouterElement';
 import { CRouter } from './CRouter';
-import React from 'react';
+import { CRouterElement } from './CRouterElement';
+import { HTML_DivProps } from '@syren-dev-tech/confects/types';
+import { Navigate, Route, RouteProps } from 'react-router-dom';
+import { createContext, useContext, useMemo, type ComponentType } from 'react';
 
-let root: CRouter;
-
-export function useRouter() {
-    return root;
+interface IMarkdownRouterContext {
+    router: CRouter
 }
 
-const nestedRoutes = ([path, subroute]: [string, CRouter], RouteArg: React.ComponentType<RouteProps>) => {
+const MarkdownRouterContext = createContext<IMarkdownRouterContext>({
+    router: {} as CRouter,
+});
+
+const nestedRoutes = ([path, subroute]: [string, CRouter], RouteArg: ComponentType<RouteProps>) => {
     const nested = subroute.getRoutes();
 
     console.debug(subroute.getPath());
@@ -40,22 +42,28 @@ const nestedRoutes = ([path, subroute]: [string, CRouter], RouteArg: React.Compo
     </RouteArg>;
 };
 
-export type MarkdownRouterProps = {
+export interface MarkdownRouterProps extends HTML_DivProps {
     router: CRouter
-} & HTML_DivProps;
+}
 
 export function MarkdownRouter(
     {
         router
-    }: MarkdownRouterProps
+    }: Readonly<MarkdownRouterProps>
 ) {
-    root = router;
+    const routerMemo = useMemo(() => router, [router]);
 
-    return router.root().map((r) => nestedRoutes(r, Route));
+    const context = useMemo(() => {
+        return {
+            router: routerMemo
+        }
+    }, [routerMemo]);
+
+    return <MarkdownRouterContext.Provider value={context}>
+        {routerMemo.root().map((r) => nestedRoutes(r, Route))}
+    </MarkdownRouterContext.Provider>;
 }
 
-export function markdownRouter(router: CRouter, RouteArg: React.ComponentType<RouteProps>) {
-    root = router;
-
-    return router.root().map((r) => nestedRoutes(r, RouteArg));
+export function useMarkdownRouter() {
+    return useContext(MarkdownRouterContext).router;
 }

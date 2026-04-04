@@ -1,15 +1,14 @@
-import { getClassName } from '@syren-dev-tech/confects/helpers';
+import { getClassName } from '@syren-dev-tech/concauses/props';
 import { IRouteProps, Route } from './Route';
+import { MarkdownRouter, useMarkdownRouter } from './MarkdownRouter';
 
 export function RouteList(
     {
-        router,
         maxDepth,
         __depth = 0
-    }: IRouteProps
+    }: Readonly<IRouteProps>
 ) {
-    if (!router)
-        return null;
+    const router = useMarkdownRouter();
 
     const routes = router.getRoutes();
 
@@ -25,11 +24,12 @@ export function RouteList(
                     key={path}
                     className='router-nav-item'
                 >
-                    <Route
-                        router={route}
-                        maxDepth={maxDepth}
-                        __depth={__depth}
-                    />
+                    <MarkdownRouter router={route}>
+                        <Route
+                            maxDepth={maxDepth}
+                            __depth={__depth}
+                        />
+                    </MarkdownRouter>
                 </li>;
             })
         }

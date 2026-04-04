@@ -1,25 +1,24 @@
-import { CRouter } from 'lib/router';
+import { useMarkdownRouter } from '../router';
 import { RouteList } from './RouteList';
 
 export interface IRouteProps {
-    router: CRouter
     maxDepth?: number
     __depth?: number
 }
 
 export function Route(
     {
-        router,
         maxDepth,
         __depth = 0
-    }: IRouteProps
+    }: Readonly<IRouteProps>
 ) {
+    const router = useMarkdownRouter();
+
     if (__depth === maxDepth)
         return null;
 
     if (!router.path) {
         return <RouteList
-            router={router}
             maxDepth={maxDepth}
             __depth={__depth + 1}
         />;
@@ -37,7 +36,6 @@ export function Route(
         </a>
 
         <RouteList
-            router={router}
             maxDepth={maxDepth}
             __depth={__depth + 1}
         />

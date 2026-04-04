@@ -1,20 +1,23 @@
-import { Auth0Provider, Auth0ProviderOptions, AuthorizationParams } from '@auth0/auth0-react';
+import { Auth0Provider, AuthorizationParams } from '@auth0/auth0-react';
+import type { HTMLElementProps } from '@syren-dev-tech/confects/types';
 import * as ReactRouterDOM from 'react-router-dom';
 
 const SCOPES = 'openid profile email';
 
-export type AuthWrapperProps = {
+export interface AuthWrapperProps extends HTMLElementProps {
     auth?: AuthorizationParams
-} & Auth0ProviderOptions;
+    clientId: string
+    domain: string
+}
 
 export function AuthWrapper(
     {
-        children,
-        domain,
-        clientId,
         auth,
+        children,
+        clientId,
+        domain,
         ...props
-    }: AuthWrapperProps
+    }: Readonly<AuthWrapperProps>
 ) {
     const navigate = ReactRouterDOM.useNavigate();
 
@@ -29,7 +32,7 @@ export function AuthWrapper(
             onRedirectCallback={(appState) => navigate(appState?.returnTo || globalThis.location.pathname)}
             authorizationParams={
                 {
-                    redirect_uri: window.location.origin,
+                    redirect_uri: globalThis.location.origin,
                     scope: SCOPES,
                     ...auth
                 }

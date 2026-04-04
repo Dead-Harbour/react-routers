@@ -1,6 +1,6 @@
-import { ContentRenderer, MarkdownRenderer } from 'lib/markdown';
 import { RouterNav } from './RouterNav';
 import { CRouter } from './CRouter';
+import { ContentRenderer, MarkdownRenderer } from '@syren-dev-tech/confects-md';
 
 interface CRouterElementProps {
     router: CRouter
@@ -9,7 +9,7 @@ interface CRouterElementProps {
 export function CRouterElement(
     {
         router
-    }: CRouterElementProps
+    }: Readonly<CRouterElementProps>
 ) {
     console.debug(router);
 
@@ -17,7 +17,7 @@ export function CRouterElement(
         console.debug('RENDER MARKDOWN', router.markdown);
 
         return <>
-            {router.element && router.element()}
+            {router.element?.()}
 
             <MarkdownRenderer
                 href={router.markdown.href}
@@ -30,7 +30,7 @@ export function CRouterElement(
         console.debug('RENDER CONTENT', router.content);
 
         return <>
-            {router.element && router.element()}
+            {router.element?.()}
 
             <ContentRenderer
                 href={router.content.href}
@@ -43,15 +43,14 @@ export function CRouterElement(
 
         return <>
             <RouterNav
-                router={router}
                 maxDepth={1}
             />
 
-            {router.element && router.element()}
+            {router.element?.()}
         </>;
     }
 
     console.debug('RENDER DEFAULT');
 
-    return router.element && router.element();
+    return router.element?.();
 }

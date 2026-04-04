@@ -1,5 +1,5 @@
-import { MarkdownFeatureFlags } from 'lib/markdown';
 import { JSX } from 'react';
+import { MarkdownFeatureFlags } from '@syren-dev-tech/confects-md';
 
 interface MarkdownDefinition {
     href: string
@@ -23,15 +23,10 @@ interface IRouter {
 export class CRouter {
     readonly default?: string;
 
-    // eslint-disable-next-line no-use-before-define
     readonly parent?: CRouter;
-
     readonly path: string;
-
     readonly noNav: boolean;
-
     readonly markdown?: MarkdownDefinition;
-
     readonly content?: ContentDefinition;
 
     private readonly routes = new Map<string, CRouter>();
@@ -100,8 +95,7 @@ export class CRouter {
         this.path = router.path;
         this.noNav = !!router.noNav;
 
-        if (router.routes)
-            router.routes.forEach((route) => this.addRoute(route));
+        router.routes?.forEach((route) => this.addRoute(route));
 
         this.parent = parent;
 

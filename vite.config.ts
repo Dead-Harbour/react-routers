@@ -16,30 +16,26 @@ const vite = ({ mode }: UserConfig) => {
         build: {
             copyPublicDir: false,
             emptyOutDir: false,
-            minify: !USE_DEV,
             lib: {
-                entry: ['markdown', 'router'].map((exp) => resolve(`./lib/${exp}.ts`)),
+                entry: resolve('./lib/router.ts'),
                 formats: ['es'],
-                name: 'confects'
+                name: 'confects-router'
             },
+            minify: !USE_DEV,
             rolldownOptions: {
-                external: [
-                    'react',
-                    'react-dom',
-                    'react-router',
-                    'react-router-dom'
-                ],
+                external: ['react', 'react-dom', 'react-router-dom', '@syren-dev-tech/confects-md'],
                 output: {
-                    minify: {
-                        compress: {
-                            'dropConsole': !USE_DEV,
-                            'dropDebugger': !USE_DEV
-                        }
-                    },
                     globals: {
                         react: 'React',
-                        'react-router': 'ReactRouter',
-                        'react-router-dom': 'ReactRouterDOM'
+                        'react-dom': 'ReactDOM',
+                        'react-router-dom': 'ReactRouterDOM',
+                        '@syren-dev-tech/confects-md': 'ConfectsMD'
+                    },
+                    minify: {
+                        compress: {
+                            dropConsole: !USE_DEV,
+                            dropDebugger: !USE_DEV
+                        }
                     }
                 }
             }
