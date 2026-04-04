@@ -9,7 +9,7 @@ interface IMarkdownRouterContext {
 }
 
 const MarkdownRouterContext = createContext<IMarkdownRouterContext>({
-    router: {} as CRouter,
+    router: {} as CRouter
 });
 
 const nestedRoutes = ([path, subroute]: [string, CRouter], RouteArg: ComponentType<RouteProps>) => {
@@ -56,7 +56,7 @@ export function MarkdownRouter(
     const context = useMemo(() => {
         return {
             router: routerMemo
-        }
+        };
     }, [routerMemo]);
 
     return <MarkdownRouterContext.Provider value={context}>

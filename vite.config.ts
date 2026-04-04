@@ -23,13 +23,20 @@ const vite = ({ mode }: UserConfig) => {
             },
             minify: !USE_DEV,
             rolldownOptions: {
-                external: ['react', 'react-dom', 'react-router-dom', '@syren-dev-tech/confects-md'],
+                external: [
+                    'react',
+                    'react-dom',
+                    'react-router-dom',
+                    '@syren-dev-tech/confects',
+                    '@syren-dev-tech/confetti',
+                    '@syren-dev-tech/confects-md'
+                ],
                 output: {
                     globals: {
+                        '@syren-dev-tech/confects-md': 'ConfectsMD',
                         react: 'React',
                         'react-dom': 'ReactDOM',
-                        'react-router-dom': 'ReactRouterDOM',
-                        '@syren-dev-tech/confects-md': 'ConfectsMD'
+                        'react-router-dom': 'ReactRouterDOM'
                     },
                     minify: {
                         compress: {
