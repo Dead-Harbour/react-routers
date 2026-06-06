@@ -1,5 +1,5 @@
 import { JSX } from 'react';
-import { MarkdownFeatureFlags } from '@syren-dev-tech/confects-md';
+import { MarkdownFeatureFlags } from '@dead-harbour/react-markdown';
 
 interface MarkdownDefinition {
     href: string

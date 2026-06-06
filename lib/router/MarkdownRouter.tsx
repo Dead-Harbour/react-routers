@@ -1,8 +1,8 @@
 import { CRouter } from './CRouter';
 import { CRouterElement } from './CRouterElement';
-import { HTML_DivProps } from '@syren-dev-tech/confects/types';
+import { HTML_DivProps } from '@dead-harbour/react-elements/types';
 import { Navigate, Route, RouteProps } from 'react-router-dom';
-import { createContext, useContext, useMemo, type ComponentType } from 'react';
+import { createContext, use, useMemo, type ComponentType } from 'react';
 
 interface IMarkdownRouterContext {
     router: CRouter
@@ -59,11 +59,11 @@ export function MarkdownRouter(
         };
     }, [routerMemo]);
 
-    return <MarkdownRouterContext.Provider value={context}>
+    return <MarkdownRouterContext value={context}>
         {routerMemo.root().map((r) => nestedRoutes(r, Route))}
-    </MarkdownRouterContext.Provider>;
+    </MarkdownRouterContext>;
 }
 
 export function useMarkdownRouter() {
-    return useContext(MarkdownRouterContext).router;
+    return use(MarkdownRouterContext).router;
 }

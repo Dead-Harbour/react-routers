@@ -1,4 +1,4 @@
-import { Loading } from '@syren-dev-tech/confects/decorations';
+import { Loading } from '@dead-harbour/react-elements/decorations';
 import { withAuthenticationRequired } from '@auth0/auth0-react';
 
 export interface ProtectedRouteProps<T> {
@@ -8,10 +8,13 @@ export interface ProtectedRouteProps<T> {
 
 const RedirectingElement = () => <Loading />;
 
-export function ProtectedRoute<T extends object>({ element, ...rest }: Readonly<ProtectedRouteProps<T>>) {
-    const Element = withAuthenticationRequired(element, {
+const AuthenticatedComponent = withAuthenticationRequired(
+    ({ element: Component, ...rest }: ProtectedRouteProps<unknown>) => <Component {...rest} />,
+    {
         onRedirecting: RedirectingElement
-    });
+    }
+);
 
-    return <Element {...rest as T} />;
+export function ProtectedRoute<T extends object>(props: Readonly<ProtectedRouteProps<T>>) {
+    return <AuthenticatedComponent {...props as ProtectedRouteProps<unknown>} />;
 }

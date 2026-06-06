@@ -1,6 +1,6 @@
 import { RouterNav } from './RouterNav';
 import { CRouter } from './CRouter';
-import { ContentRenderer, MarkdownRenderer } from '@syren-dev-tech/confects-md';
+import { ContentRenderer, MarkdownRenderer } from '@dead-harbour/react-markdown';
 
 interface CRouterElementProps {
     router: CRouter

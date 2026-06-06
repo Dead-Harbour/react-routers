@@ -1,5 +1,5 @@
 import { Auth0Provider, AuthorizationParams } from '@auth0/auth0-react';
-import type { HTMLElementProps } from '@syren-dev-tech/confects/types';
+import type { HTMLElementProps } from '@dead-harbour/react-elements/types';
 import * as ReactRouterDOM from 'react-router-dom';
 
 const SCOPES = 'openid profile email';
