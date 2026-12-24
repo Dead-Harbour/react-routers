@@ -1,6 +1,7 @@
 import { CRouter } from './CRouter';
 import { CRouterElement } from './CRouterElement';
-import { HTML_DivProps } from '@dead-harbour/react-elements/types';
+import { HtmlElementProps } from '@dead-harbour/react-elements/types';
+
 import { Navigate, Route, RouteProps } from 'react-router-dom';
 import { createContext, use, useMemo, type ComponentType } from 'react';
 
@@ -42,13 +43,15 @@ const nestedRoutes = ([path, subroute]: [string, CRouter], RouteArg: ComponentTy
     </RouteArg>;
 };
 
-export interface MarkdownRouterProps extends HTML_DivProps {
+export interface MarkdownRouterProps extends HtmlElementProps<'div'> {
+
     router: CRouter
 }
 
 export function MarkdownRouter(
     {
-        router
+        router,
+        children
     }: Readonly<MarkdownRouterProps>
 ) {
     const routerMemo = useMemo(() => router, [router]);
@@ -60,7 +63,7 @@ export function MarkdownRouter(
     }, [routerMemo]);
 
     return <MarkdownRouterContext value={context}>
-        {routerMemo.root().map((r) => nestedRoutes(r, Route))}
+        {children || routerMemo.root().map((r) => nestedRoutes(r, Route))}
     </MarkdownRouterContext>;
 }
 

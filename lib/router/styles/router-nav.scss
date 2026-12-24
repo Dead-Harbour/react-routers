@@ -1,4 +1,4 @@
-@use '~layout' as layout;
+@use "~layout" as layout;
 
 .router-nav {
   @include layout.flex-even(true);

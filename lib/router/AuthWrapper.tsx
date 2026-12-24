@@ -1,10 +1,12 @@
 import { Auth0Provider, AuthorizationParams } from '@auth0/auth0-react';
-import type { HTMLElementProps } from '@dead-harbour/react-elements/types';
+import type { HtmlElementProps } from '@dead-harbour/react-elements/types';
+
 import * as ReactRouterDOM from 'react-router-dom';
 
 const SCOPES = 'openid profile email';
 
-export interface AuthWrapperProps extends HTMLElementProps {
+export interface AuthWrapperProps extends HtmlElementProps<'div'> {
+
     auth?: AuthorizationParams
     clientId: string
     domain: string
